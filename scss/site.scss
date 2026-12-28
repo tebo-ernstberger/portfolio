@@ -136,6 +136,14 @@ h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; }
   p + p { margin-top: 10px; }
 }
 
+.say {
+  color: $muted;
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -180,6 +188,7 @@ h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; }
   .skills,
   .skills dt,
   .stats dd,
+  .say,
   .prose,
   .prose h2 { color: #000; }
   .page,

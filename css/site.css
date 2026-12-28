@@ -214,6 +214,14 @@ h3 {
   margin-top: 10px;
 }
 
+.say {
+  color: #b6bbc5;
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -288,6 +296,7 @@ h3 {
   .skills,
   .skills dt,
   .stats dd,
+  .say,
   .prose,
   .prose h2 {
     color: #000;
