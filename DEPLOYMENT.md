@@ -31,17 +31,20 @@ removing a file removes it from the site.
 ## What ships, and what does not
 
 `css/` is committed **already compiled**, so there is nothing to build at deploy
-time. The gulp toolchain that produces it is source, not content.
+time. `scss/site.scss` is its source, not content.
 
 | ships | excluded |
 |---|---|
-| `index.html`, `selkicon.ico` | `scss/`, `gulpfile.js`, `package*.json` |
-| `css/`, `img/`, `js/` | `node_modules/`, `*.md`, `.github/` |
-| `vendor/` — Bootstrap, FontAwesome, jQuery | |
+| `index.html`, `selkicon.ico` | `scss/`, `node_modules/` |
+| `css/`, `img/` | `*.md`, `.github/` |
 
-`vendor/` must ship: `index.html` loads Bootstrap, FontAwesome and jQuery from
-it. If you ever regenerate `css/`, run gulp locally and **commit the output** —
-the server does not build.
+The page is plain HTML and one stylesheet, with no JavaScript or framework. The
+Inter font comes from Google Fonts. After editing `scss/site.scss`, recompile
+and **commit the output** — the server does not build:
+
+```bash
+bunx sass --no-source-map scss/site.scss css/site.css
+```
 
 The `*.md` exclusion is a shape rather than a list of filenames, so a document
 added here later cannot end up in the document root by accident. An enumerated
@@ -65,7 +68,7 @@ list is correct only until someone adds a file.
 
 ```bash
 curl -sI https://tebo.dev/ | head -1
-curl -s -o /dev/null -w '%{http_code}\n' https://tebo.dev/vendor/bootstrap/css/bootstrap.min.css
+curl -s -o /dev/null -w '%{http_code}\n' https://tebo.dev/css/site.css
 ```
 
 There is no `Server` header — Caddy is configured to strip it. If you see

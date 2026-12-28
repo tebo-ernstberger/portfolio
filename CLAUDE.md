@@ -1,7 +1,9 @@
 # CLAUDE.md
 
-tebo.dev — a static resume page. Bootstrap + jQuery, `css/` compiled from
-`scss/` by gulp and **committed**, so there is no build step at deploy time.
+tebo.dev — a static resume page. Plain HTML, no JavaScript. `css/site.css` is
+compiled from `scss/site.scss` and **committed**, so there is no build step at
+deploy time. To recompile:
+`bunx sass --no-source-map scss/site.scss css/site.css`
 
 ## Read DEPLOYMENT.md before touching anything that ships
 
@@ -11,8 +13,7 @@ The short version:
 - Production is https://tebo.dev
 - The default branch is **`master`**, not `main`
 - `push to master` -> **production, immediately**. One environment, deliberately.
-- `vendor/` ships (Bootstrap, FontAwesome, jQuery); `scss/` and the gulp
-  toolchain do not.
+- `css/` and `img/` ship; `scss/` does not.
 
 ## Hard rules
 

@@ -51,11 +51,9 @@ jobs:
       # holds no GitHub credentials and ships exactly what was tested.
       #
       # css/ is committed already compiled, so there is nothing to build. scss/
-      # and the gulp toolchain are the source for it and are not content --
-      # excluded along with *.md, which is a shape rather than a filename so a
-      # document added here later cannot be published by accident.
-      #
-      # vendor/ ships: index.html loads Bootstrap, FontAwesome and jQuery from it.
+      # is the source for it and is not content -- excluded along with *.md, which
+      # is a shape rather than a filename so a document added here later cannot be
+      # published by accident.
       - name: Deploy
         run: |
           rsync -rlz --delete --chmod=D750,F640 -e ssh \
@@ -64,16 +62,13 @@ jobs:
             --exclude='.gitignore' \
             --exclude='node_modules' \
             --exclude='scss' \
-            --exclude='gulpfile.js' \
-            --exclude='package.json' \
-            --exclude='package-lock.json' \
             --exclude='*.md' \
             ./ target:/srv/portfolio/
 
       - name: Smoke check
         run: |
           ssh target 'test -f /srv/portfolio/index.html && echo "index.html present on the box"'
-          ssh target 'test -d /srv/portfolio/vendor/bootstrap && echo "vendor/bootstrap present"'
+          ssh target 'test -f /srv/portfolio/css/site.css && echo "css/site.css present"'
           ssh target 'find /srv/portfolio -type f | wc -l | sed "s|^|files deployed: |"'
 
           # The public check only means something once DNS points at this box.
