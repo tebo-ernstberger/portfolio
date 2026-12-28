@@ -1,0 +1,284 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #16181d;
+  color: #f2f3f5;
+  font: 16px / 1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: #f2f3f5;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: #9cc2ff;
+}
+
+:focus-visible {
+  outline: 2px solid #9cc2ff;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  padding: 12px 20px;
+  background: #f2f3f5;
+  color: #16181d;
+}
+.skip:focus {
+  left: 16px;
+  top: 16px;
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 80px) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  color: #b6bbc5;
+}
+.intro h1 {
+  margin: 0;
+  color: #f2f3f5;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.photo {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.role {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #f2f3f5;
+  color: #16181d;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover {
+  background: #9cc2ff;
+  color: #16181d;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.links a {
+  padding: 10px 0;
+}
+
+main {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.item {
+  padding: 22px 0;
+  border-bottom: 1px solid #353941;
+  color: #b6bbc5;
+}
+.item p + p,
+.item ul {
+  margin-top: 10px;
+}
+.item ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+.item > ul:first-child {
+  margin-top: 0;
+}
+.item li + li {
+  margin-top: 4px;
+}
+.item li::marker {
+  color: #9cc2ff;
+}
+.item .org {
+  margin-top: 0;
+  color: #9cc2ff;
+}
+.item .org + p {
+  margin-top: 6px;
+}
+.item .org a {
+  color: inherit;
+  text-decoration: none;
+}
+.item .org a:hover {
+  text-decoration: underline;
+}
+.item .tech,
+.item ul + .tech {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+.head h3 {
+  color: #f2f3f5;
+}
+
+.skills {
+  margin: 0;
+  color: #b6bbc5;
+}
+.skills div {
+  padding: 14px 0;
+  border-bottom: 1px solid #353941;
+}
+.skills dt {
+  color: #f2f3f5;
+  font-weight: 600;
+}
+.skills dd {
+  margin: 0;
+}
+
+.prose {
+  color: #b6bbc5;
+}
+.prose h2 {
+  color: #f2f3f5;
+}
+.prose p + p {
+  margin-top: 10px;
+}
+
+.photos {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 88px;
+  }
+}
+@media (min-width: 900px) and (min-height: 1040px) {
+  .intro {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+}
+@media print {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  body,
+  a,
+  .intro,
+  .intro h1,
+  .item,
+  .item .org,
+  .head h3,
+  .skills,
+  .skills dt,
+  .prose,
+  .prose h2 {
+    color: #000;
+  }
+  .page,
+  main {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .photo,
+  .photos,
+  .button,
+  .skip {
+    display: none;
+  }
+  section {
+    margin-top: 18pt;
+  }
+  .item {
+    break-inside: avoid;
+    padding: 8pt 0;
+  }
+}

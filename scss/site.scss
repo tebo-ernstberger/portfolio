@@ -1,0 +1,178 @@
+// Dark two-column resume. Compiles to css/site.css, the only local stylesheet index.html loads.
+$bg: #16181d;
+$text: #f2f3f5;
+$muted: #b6bbc5;
+$line: #353941;
+$accent: #9cc2ff;
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+a { color: $text; text-underline-offset: 4px; }
+a:hover { color: $accent; }
+:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  padding: 12px 20px;
+  background: $text;
+  color: $bg;
+  &:focus { left: 16px; top: 16px; }
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 80px) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  color: $muted;
+
+  h1 {
+    margin: 0;
+    color: $text;
+    font-size: clamp(34px, 4vw, 46px);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+}
+
+.photo {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.role { margin-top: 14px; font-size: 19px; line-height: 1.45; text-wrap: balance; }
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: $text;
+  color: $bg;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover { background: $accent; color: $bg; }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  a { padding: 10px 0; }
+}
+
+main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+
+h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; }
+
+.item {
+  padding: 22px 0;
+  border-bottom: 1px solid $line;
+  color: $muted;
+
+  p + p,
+  ul { margin-top: 10px; }
+  ul { margin-bottom: 0; padding-left: 20px; }
+  > ul:first-child { margin-top: 0; }
+  li + li { margin-top: 4px; }
+  li::marker { color: $accent; }
+
+  .org { margin-top: 0; color: $accent; }
+  .org + p { margin-top: 6px; }
+  .org a { color: inherit; text-decoration: none; }
+  .org a:hover { text-decoration: underline; }
+  .tech,
+  ul + .tech { margin-top: 10px; font-size: 14px; }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  h3 { color: $text; }
+}
+
+.skills {
+  margin: 0;
+  color: $muted;
+  div { padding: 14px 0; border-bottom: 1px solid $line; }
+  dt { color: $text; font-weight: 600; }
+  dd { margin: 0; }
+}
+
+.prose {
+  color: $muted;
+  h2 { color: $text; }
+  p + p { margin-top: 10px; }
+}
+
+.photos {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+}
+
+@media (min-width: 900px) {
+  .page { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 88px; }
+}
+
+// Keep the intro in view while the resume scrolls, only when it fits on screen.
+@media (min-width: 900px) and (min-height: 1040px) {
+  .intro { position: sticky; top: 40px; align-self: start; }
+}
+
+@media print {
+  html { color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  body,
+  a,
+  .intro,
+  .intro h1,
+  .item,
+  .item .org,
+  .head h3,
+  .skills,
+  .skills dt,
+  .prose,
+  .prose h2 { color: #000; }
+  .page,
+  main { display: block; max-width: none; padding: 0; }
+  .photo,
+  .photos,
+  .button,
+  .skip { display: none; }
+  section { margin-top: 18pt; }
+  .item { break-inside: avoid; padding: 8pt 0; }
+}
