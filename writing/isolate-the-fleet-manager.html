@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Isolate the fleet manager, not just the workloads | Thiébaud Ernstberger</title>
+    <meta name="description" content="Why managing a fleet of Kubernetes clusters needs both control plane separation and regional isolation.">
+    <meta name="robots" content="noindex">
+    <meta name="author" content="Thiébaud Ernstberger">
+    <meta name="theme-color" content="#16181d">
+    <meta property="og:title" content="Isolate the fleet manager, not just the workloads">
+    <meta property="og:url" content="https://tebo.dev/writing/isolate-the-fleet-manager.html">
+    <meta property="og:description" content="Why managing a fleet of Kubernetes clusters needs both control plane separation and regional isolation.">
+    <meta property="og:image" content="https://tebo.dev/img/portrait.jpg">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <link rel="icon" href="../selkicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/post.css">
+  </head>
+  <body>
+    <main class="post">
+      <p class="home"><a href="../index.html">Thiébaud Ernstberger</a></p>
+      <article>
+        <h1>Isolate the fleet manager, not just the workloads</h1>
+        <p class="byline">Why a fleet of clusters needs both control plane separation and regional isolation</p>
+
+        <p>I’ve seen a single global process that pushed configuration cause a very wide outage. I can’t share the details, but they aren’t the interesting part. Nothing exotic failed. The system did its job: it took a change and delivered it everywhere.</p>
+        <p>That’s the uncomfortable thing about managing a fleet of Kubernetes clusters. We split workloads across many clusters so that one failure stays small. Then we connect them all to one tool that can change every cluster at once.</p>
+        <p>One cluster failing is an incident. A fleet manager pushing a bad change to all of them is an outage everywhere.</p>
+
+        <h2>“But our workloads are already isolated”</h2>
+        <p>I hear this one a lot. If workloads already run in separate regions, why do the same for the layer that manages them?</p>
+        <p>Because the two protect you from different things. <strong>Workload isolation protects you from what happens to the system. Management isolation protects you from what you do to it.</strong></p>
+        <p>A data center loses power, a network link fails, a region goes dark. You didn’t choose any of that, and running in several regions is how you survive it. A bad config, a broken upgrade or a wrong policy is different. You sent it yourself, through a system built to deliver it. If that system is global, your carefully separated regions all receive the same mistake.</p>
+
+        <figure>
+          <div class="pair">
+            <div>
+              <p>One global fleet manager</p>
+              <svg viewBox="0 0 320 228" role="img" aria-label="A bad change goes into one global fleet manager, which delivers it to regions A, B and C. All three break.">
+                <rect class="box bad" x="112" y="1" width="96" height="26" rx="8"/><text class="bad" x="160" y="19">Bad change</text><path class="line bad" d="M160 27L160.0 40.0"/><path class="tip bad" d="M160 46L155.5 37.0L164.5 37.0Z"/>
+                <rect class="box" x="60" y="47" width="200" height="46" rx="8"/><text class="b" x="160" y="75">Global fleet manager</text>
+                <path class="line bad" d="M110 93L53.3 122.2"/><path class="tip bad" d="M48 125L53.9 116.9L58.1 124.9Z"/><path class="line bad" d="M160 93L160.0 119.0"/><path class="tip bad" d="M160 125L155.5 116.0L164.5 116.0Z"/><path class="line bad" d="M210 93L266.7 122.2"/><path class="tip bad" d="M272 125L261.9 124.9L266.1 116.9Z"/>
+                <rect class="box bad" x="1" y="126" width="94" height="100" rx="8"/><text class="b" x="48" y="148">Region A</text><rect class="cell bad" x="25" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="50" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="25" y="177" width="21" height="12" rx="3"/><rect class="cell bad" x="50" y="177" width="21" height="12" rx="3"/><text class="bad" x="48" y="215">Broken</text>
+                <rect class="box bad" x="113" y="126" width="94" height="100" rx="8"/><text class="b" x="160" y="148">Region B</text><rect class="cell bad" x="137" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="162" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="137" y="177" width="21" height="12" rx="3"/><rect class="cell bad" x="162" y="177" width="21" height="12" rx="3"/><text class="bad" x="160" y="215">Broken</text>
+                <rect class="box bad" x="225" y="126" width="94" height="100" rx="8"/><text class="b" x="272" y="148">Region C</text><rect class="cell bad" x="249" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="274" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="249" y="177" width="21" height="12" rx="3"/><rect class="cell bad" x="274" y="177" width="21" height="12" rx="3"/><text class="bad" x="272" y="215">Broken</text>
+              </svg>
+            </div>
+            <div>
+              <p>One fleet manager per region</p>
+              <svg viewBox="0 0 320 228" role="img" aria-label="Each region has its own fleet manager. A bad change goes into region A only. Region A breaks while regions B and C keep running.">
+                <rect class="box bad" x="1" y="1" width="94" height="26" rx="8"/><text class="bad" x="48" y="19">Bad change</text><path class="line bad" d="M48 27L48.0 40.0"/><path class="tip bad" d="M48 46L43.5 37.0L52.5 37.0Z"/>
+                <rect class="box" x="1" y="47" width="94" height="46" rx="8"/><text class="b" x="48" y="66">Fleet</text><text class="b" x="48" y="83">manager</text><rect class="box" x="113" y="47" width="94" height="46" rx="8"/><text class="b" x="160" y="66">Fleet</text><text class="b" x="160" y="83">manager</text><rect class="box" x="225" y="47" width="94" height="46" rx="8"/><text class="b" x="272" y="66">Fleet</text><text class="b" x="272" y="83">manager</text>
+                <path class="line bad" d="M48 93L48.0 119.0"/><path class="tip bad" d="M48 125L43.5 116.0L52.5 116.0Z"/><path class="line ok" d="M160 93L160.0 119.0"/><path class="tip ok" d="M160 125L155.5 116.0L164.5 116.0Z"/><path class="line ok" d="M272 93L272.0 119.0"/><path class="tip ok" d="M272 125L267.5 116.0L276.5 116.0Z"/>
+                <rect class="box bad" x="1" y="126" width="94" height="100" rx="8"/><text class="b" x="48" y="148">Region A</text><rect class="cell bad" x="25" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="50" y="160" width="21" height="12" rx="3"/><rect class="cell bad" x="25" y="177" width="21" height="12" rx="3"/><rect class="cell bad" x="50" y="177" width="21" height="12" rx="3"/><text class="bad" x="48" y="215">Broken</text>
+                <rect class="box ok" x="113" y="126" width="94" height="100" rx="8"/><text class="b" x="160" y="148">Region B</text><rect class="cell ok" x="137" y="160" width="21" height="12" rx="3"/><rect class="cell ok" x="162" y="160" width="21" height="12" rx="3"/><rect class="cell ok" x="137" y="177" width="21" height="12" rx="3"/><rect class="cell ok" x="162" y="177" width="21" height="12" rx="3"/><text class="ok" x="160" y="215">Running</text>
+                <rect class="box ok" x="225" y="126" width="94" height="100" rx="8"/><text class="b" x="272" y="148">Region C</text><rect class="cell ok" x="249" y="160" width="21" height="12" rx="3"/><rect class="cell ok" x="274" y="160" width="21" height="12" rx="3"/><rect class="cell ok" x="249" y="177" width="21" height="12" rx="3"/><rect class="cell ok" x="274" y="177" width="21" height="12" rx="3"/><text class="ok" x="272" y="215">Running</text>
+              </svg>
+            </div>
+          </div>
+          <figcaption>The workloads are split across regions in both cases. Only with a fleet manager per region does a bad change stop at the first one.</figcaption>
+        </figure>
+
+        <h2>Two problems, two answers</h2>
+        <p>Two ideas help, and they often get blurred together.</p>
+        <p><strong>Separating the control plane from the data plane</strong> limits how deep a failure goes. If management goes down, do workloads keep running?</p>
+        <p><strong>Regional isolation</strong> limits how wide a failure goes. If management does something wrong, how far does it spread?</p>
+        <p>You need both. With only the first, a perfectly healthy control plane can still push a bad change to every region. With only the second, losing one region’s control plane can take that region’s workloads with it.</p>
+
+        <h2>Depth: keep running without the brain</h2>
+        <p>Kubernetes already gets much of this right. If a cluster’s API server goes away, running pods generally keep running. You can’t deploy, but you can still serve traffic.</p>
+        <p>Fleet tooling can quietly undo that. The test is simple: turn off your fleet manager and wait a day. Clusters should carry on with their last known good state. If something breaks, your management layer has become part of your data plane.</p>
+
+        <h2>Width: a region is a boundary for changes too</h2>
+        <p>In June 2025, Google Cloud had a major outage that shows this well. New code had been rolled out region by region, as it should be. But the faulty path was never exercised, because it needed a specific kind of policy data to trigger it. When that data arrived, it was replicated to every region within seconds, and the service crashed in all of them. Google’s <a href="https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW">incident report</a> is worth reading in full.</p>
+        <p>The code respected regional boundaries. The data didn’t.</p>
+        <p>Configuration deserves the same caution as code. Each region should have its own control plane, and changes should move through regions one at a time, with enough time in between to notice a problem.</p>
+        <p>Something still has to decide when a change moves on. A global process can propose the next region, but each region should accept it only if its own health checks pass, and only after the previous region has stayed healthy.</p>
+
+        <h2>What should stay global</h2>
+        <p>Isolation doesn’t mean every region invents its own truth. Some things are the same everywhere. A team is the same team in every region, and so is what it’s allowed to access.</p>
+        <p>So I like global authoring for those shared entities, and only those. You define a team once. Each region pulls the definition, validates it, stores its own copy and applies it at its own pace.</p>
+        <p>Managing the clusters themselves is different. Creating, upgrading, scaling and retiring a cluster should all go through its region’s own control plane, with no global step in the way.</p>
+        <p>That keeps the cost of losing the global layer small. You can’t change the global entities until it’s back, so adding a new team has to wait. But every region still has its last copy, and can still manage its own clusters.</p>
+
+        <figure class="narrow">
+          <svg viewBox="0 0 400 326" role="img" aria-label="Teams and their access are defined once in global authoring. Regions A and B each pull their own copy. Each region's control plane manages the clusters in that region.">
+                <rect class="box" x="60" y="1" width="280" height="58" rx="8"/><text class="b" x="200" y="26">Global authoring</text><text x="200" y="46">Teams and their access</text>
+                <path class="line dash" d="M130 59L98.1 111.9"/><path class="tip " d="M95 117L95.8 107.0L103.5 111.6Z"/><path class="line dash" d="M270 59L301.9 111.9"/><path class="tip " d="M305 117L296.5 111.6L304.2 107.0Z"/><text x="200" y="94">Pulled by each region</text>
+                <rect class="box soft" x="1" y="118" width="188" height="206" rx="8"/><text class="b" x="95" y="142">Region A</text><rect class="box ok" x="17" y="156" width="156" height="58" rx="8"/><text class="b" x="95" y="181">Control plane</text><text x="95" y="201">Keeps its own copy</text><path class="line ok" d="M45 214L45.0 247.0"/><path class="tip ok" d="M45 253L40.5 244.0L49.5 244.0Z"/><rect class="box" x="25" y="254" width="40" height="30" rx="8"/><path class="line ok" d="M95 214L95.0 247.0"/><path class="tip ok" d="M95 253L90.5 244.0L99.5 244.0Z"/><rect class="box" x="75" y="254" width="40" height="30" rx="8"/><path class="line ok" d="M145 214L145.0 247.0"/><path class="tip ok" d="M145 253L140.5 244.0L149.5 244.0Z"/><rect class="box" x="125" y="254" width="40" height="30" rx="8"/><text x="95" y="308">Clusters</text>
+                <rect class="box soft" x="211" y="118" width="188" height="206" rx="8"/><text class="b" x="305" y="142">Region B</text><rect class="box ok" x="227" y="156" width="156" height="58" rx="8"/><text class="b" x="305" y="181">Control plane</text><text x="305" y="201">Keeps its own copy</text><path class="line ok" d="M255 214L255.0 247.0"/><path class="tip ok" d="M255 253L250.5 244.0L259.5 244.0Z"/><rect class="box" x="235" y="254" width="40" height="30" rx="8"/><path class="line ok" d="M305 214L305.0 247.0"/><path class="tip ok" d="M305 253L300.5 244.0L309.5 244.0Z"/><rect class="box" x="285" y="254" width="40" height="30" rx="8"/><path class="line ok" d="M355 214L355.0 247.0"/><path class="tip ok" d="M355 253L350.5 244.0L359.5 244.0Z"/><rect class="box" x="335" y="254" width="40" height="30" rx="8"/><text x="305" y="308">Clusters</text>
+              </svg>
+          <figcaption>If the global layer goes down, only the dashed lines stop. Each region still has everything it needs to manage its clusters.</figcaption>
+        </figure>
+        <p>The same question applies to everything regions share: identity, DNS, image registries, Git. If every region needs one global service to issue workload identities, you don’t have isolated regions. You have one system with several addresses.</p>
+
+        <h2>“But it’s more complicated”</h2>
+        <p>I hear three other objections, and they’re all fair.</p>
+        <p><strong>“It makes things more complicated.”</strong> It does. But a global control plane isn’t simple either. It hides its complexity until the day it fails, then shows you all of it at once.</p>
+        <p><strong>“It’s harder to maintain.”</strong> Yes, if each region is handcrafted. Regions should be identical copies, built by the same automation from the same definitions. The real enemy is drift, not the number of regions.</p>
+        <p><strong>“Observability is hard.”</strong> This is the one I’d take most seriously. You lose the single live view. What works is keeping telemetry in the region, then building the global view on top. That view can be late or incomplete, but no region should depend on it to operate.</p>
+        <p>If you run a handful of clusters in one region, you probably don’t need all this. The case grows with the fleet, because so does the cost of one mistake.</p>
+
+        <h2>The question to ask</h2>
+        <p>Look at whatever manages your clusters and ask: <strong>what is the worst thing it can do in the next sixty seconds, and to how many of them?</strong></p>
+        <p>If the answer is “anything” and “all of them”, that’s the first thing I’d fix.</p>
+      </article>
+      <footer><p>Written by <a href="../index.html">Thiébaud Ernstberger</a>. These opinions are my own.</p></footer>
+    </main>
+  </body>
+</html>

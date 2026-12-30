@@ -1,0 +1,78 @@
+// Article pages under writing/. Loaded after css/site.css.
+$text: #f2f3f5;
+$muted: #b6bbc5;
+$line: #353941;
+$accent: #9cc2ff;
+$bad: #ff9d91;
+
+.post {
+  display: block;
+  max-width: 728px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 80px) 24px;
+  color: #d3d6dd;
+  font-size: 18px;
+  line-height: 1.7;
+
+  h1 {
+    margin: 40px 0 16px;
+    color: $text;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  h2 { margin: 48px 0 12px; color: $text; font-size: 24px; text-wrap: balance; }
+  p + p { margin-top: 20px; }
+  strong { color: $text; font-weight: 600; }
+  .home,
+  .byline { color: $muted; font-size: 16px; }
+  .byline { margin-bottom: 36px; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid $line; color: $muted; font-size: 16px; }
+}
+
+.post figure {
+  margin: 36px 0;
+
+  &.narrow svg { max-width: 520px; margin: 0 auto; }
+  figcaption { margin-top: 18px; color: $muted; font-size: 15px; line-height: 1.55; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 64px; }
+  .pair > div { width: 100%; max-width: 400px; margin: 0 auto; }
+  .pair p { margin-bottom: 14px; color: $text; font-size: 16px; font-weight: 600; text-align: center; }
+
+  svg { display: block; width: 100%; height: auto; }
+  text { fill: currentColor; font: 400 13px Inter, system-ui, sans-serif; text-anchor: middle; }
+  text.b { font-weight: 600; }
+  text.bad { fill: $bad; font-weight: 600; }
+  text.ok { fill: $accent; font-weight: 600; }
+  .box { fill: none; stroke: #7b8292; stroke-width: 1.5; }
+  .soft { stroke: #505664; }
+  .box.bad,
+  .line.bad { stroke: $bad; }
+  .box.ok,
+  .line.ok { stroke: $accent; }
+  .line { fill: none; stroke: #9aa1b0; stroke-width: 1.5; }
+  .dash { stroke-dasharray: 5 4; }
+  .tip { fill: #9aa1b0; }
+  .tip.bad,
+  .cell.bad { fill: $bad; }
+  .tip.ok,
+  .cell.ok { fill: $accent; }
+}
+
+@media print {
+  .post,
+  .post h1,
+  .post h2,
+  .post strong,
+  .post .byline,
+  .post footer { color: #000; }
+  .post { font-size: 11pt; }
+  .post .home { display: none; }
+  .post figure { break-inside: avoid; }
+  .post figure .pair p,
+  .post figure figcaption { color: #000; }
+  .post figure text.bad { fill: #a3261a; }
+  .post figure text.ok { fill: #1d4f9c; }
+}

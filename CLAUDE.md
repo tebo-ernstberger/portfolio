@@ -13,7 +13,7 @@ The short version:
 - Production is https://tebo.dev
 - The default branch is **`master`**, not `main`
 - `push to master` -> **production, immediately**. One environment, deliberately.
-- `css/` and `img/` ship; `scss/` does not.
+- `css/`, `img/` and `writing/` ship; `scss/` does not.
 
 ## Hard rules
 

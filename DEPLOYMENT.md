@@ -36,7 +36,7 @@ time. `scss/site.scss` is its source, not content.
 | ships | excluded |
 |---|---|
 | `index.html`, `selkicon.ico` | `scss/`, `node_modules/` |
-| `css/`, `img/` | `*.md`, `.github/` |
+| `css/`, `img/`, `writing/` | `*.md`, `.github/` |
 
 The page is plain HTML and one stylesheet, with no JavaScript or framework. The
 Inter font comes from Google Fonts. After editing `scss/site.scss`, recompile

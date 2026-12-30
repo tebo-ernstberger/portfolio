@@ -1,0 +1,163 @@
+.post {
+  display: block;
+  max-width: 728px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 80px) 24px;
+  color: #d3d6dd;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.post h1 {
+  margin: 40px 0 16px;
+  color: #f2f3f5;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.post h2 {
+  margin: 48px 0 12px;
+  color: #f2f3f5;
+  font-size: 24px;
+  text-wrap: balance;
+}
+.post p + p {
+  margin-top: 20px;
+}
+.post strong {
+  color: #f2f3f5;
+  font-weight: 600;
+}
+.post .home,
+.post .byline {
+  color: #b6bbc5;
+  font-size: 16px;
+}
+.post .byline {
+  margin-bottom: 36px;
+}
+.post footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid #353941;
+  color: #b6bbc5;
+  font-size: 16px;
+}
+
+.post figure {
+  margin: 36px 0;
+}
+.post figure.narrow svg {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.post figure figcaption {
+  margin-top: 18px;
+  color: #b6bbc5;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.post figure .pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 32px 64px;
+}
+.post figure .pair > div {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.post figure .pair p {
+  margin-bottom: 14px;
+  color: #f2f3f5;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+.post figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.post figure text {
+  fill: currentColor;
+  font: 400 13px Inter, system-ui, sans-serif;
+  text-anchor: middle;
+}
+.post figure text.b {
+  font-weight: 600;
+}
+.post figure text.bad {
+  fill: #ff9d91;
+  font-weight: 600;
+}
+.post figure text.ok {
+  fill: #9cc2ff;
+  font-weight: 600;
+}
+.post figure .box {
+  fill: none;
+  stroke: #7b8292;
+  stroke-width: 1.5;
+}
+.post figure .soft {
+  stroke: #505664;
+}
+.post figure .box.bad,
+.post figure .line.bad {
+  stroke: #ff9d91;
+}
+.post figure .box.ok,
+.post figure .line.ok {
+  stroke: #9cc2ff;
+}
+.post figure .line {
+  fill: none;
+  stroke: #9aa1b0;
+  stroke-width: 1.5;
+}
+.post figure .dash {
+  stroke-dasharray: 5 4;
+}
+.post figure .tip {
+  fill: #9aa1b0;
+}
+.post figure .tip.bad,
+.post figure .cell.bad {
+  fill: #ff9d91;
+}
+.post figure .tip.ok,
+.post figure .cell.ok {
+  fill: #9cc2ff;
+}
+
+@media print {
+  .post,
+  .post h1,
+  .post h2,
+  .post strong,
+  .post .byline,
+  .post footer {
+    color: #000;
+  }
+  .post {
+    font-size: 11pt;
+  }
+  .post .home {
+    display: none;
+  }
+  .post figure {
+    break-inside: avoid;
+  }
+  .post figure .pair p,
+  .post figure figcaption {
+    color: #000;
+  }
+  .post figure text.bad {
+    fill: #a3261a;
+  }
+  .post figure text.ok {
+    fill: #1d4f9c;
+  }
+}
